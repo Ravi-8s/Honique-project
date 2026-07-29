@@ -1,53 +1,70 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import React from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Toaster } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import SmoothScroll from '@/components/SmoothScroll';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import CartDrawer from '@/components/CartDrawer';
+import { CartProvider } from '@/context/CartContext';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import Home from '@/pages/Home';
+import Shop from '@/pages/Shop';
+import ProductDetail from '@/pages/ProductDetail';
+import About from '@/pages/About';
+import Farm from '@/pages/Farm';
+import Contact from '@/pages/Contact';
+import Checkout from '@/pages/Checkout';
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+const pageVariants = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.8, 0.2, 1] } },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] } },
+};
 
+const AnimatedRoutes = () => {
+  const location = useLocation();
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><Home /></motion.div>} />
+        <Route path="/shop" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><Shop /></motion.div>} />
+        <Route path="/shop/:id" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><ProductDetail /></motion.div>} />
+        <Route path="/about" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><About /></motion.div>} />
+        <Route path="/farm" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><Farm /></motion.div>} />
+        <Route path="/contact" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><Contact /></motion.div>} />
+        <Route path="/checkout" element={<motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit"><Checkout /></motion.div>} />
+      </Routes>
+    </AnimatePresence>
   );
 };
 
 function App() {
   return (
-    <div className="App">
+    <div className="App grain">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <CartProvider>
+          <SmoothScroll>
+            <Navbar />
+            <AnimatedRoutes />
+            <Footer />
+            <CartDrawer />
+          </SmoothScroll>
+          <Toaster
+            position="bottom-center"
+            toastOptions={{
+              style: {
+                background: '#1A1C19',
+                color: '#FAF9F6',
+                border: '1px solid rgba(255,255,255,0.06)',
+                fontFamily: 'Outfit, sans-serif',
+                letterSpacing: '0.02em',
+              },
+            }}
+          />
+        </CartProvider>
       </BrowserRouter>
     </div>
   );
