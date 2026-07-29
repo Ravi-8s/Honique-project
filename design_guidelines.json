@@ -1,0 +1,107 @@
+{
+  "project_name": "HONIQUE FARMS",
+  "theme": "light",
+  "typography": {
+    "headings": "Playfair Display",
+    "body": "Outfit",
+    "weights": {
+      "headings": "400, 500, 600",
+      "body": "300, 400"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl tracking-tight leading-none",
+      "h2": "text-3xl md:text-4xl tracking-tight",
+      "h3": "text-xl md:text-2xl",
+      "body": "text-base leading-relaxed tracking-wide",
+      "label": "text-xs tracking-[0.2em] uppercase"
+    }
+  },
+  "colors": {
+    "background": "#FDFBF7",
+    "surface": "#FAF8F5",
+    "primary": "#E5A93B",
+    "secondary": "#F2D06B",
+    "accent_dark": "#4A3B32",
+    "accent_green": "#2A4B3C",
+    "text_main": "#2D2D2D",
+    "text_muted": "#8A837A",
+    "border": "#E6E2D8"
+  },
+  "visual_enhancers": {
+    "shapes": "Hexagonal motifs subtly integrated using CSS clip-path or SVG masks. Organic rounded corners (rounded-2xl) for secondary elements.",
+    "borders": "1px solid border with muted colors (#E6E2D8) to provide structure without weight.",
+    "shadows": "Very soft ambient shadows (shadow-[0_8px_30px_rgba(45,45,45,0.04)]) instead of harsh dropshadows.",
+    "textures": "Subtle noise overlay (opacity-5) to give a tactile, editorial paper feel. No heavy gradients.",
+    "overlays": "Never use fully transparent backgrounds for headers or dropdowns over content. Use backdrop-blur-xl with bg-[#FDFBF7]/80."
+  },
+  "motion": {
+    "philosophy": "Subtle, refined, natural. No exaggerated or distracting animations.",
+    "interactions": "Gentle hover lifts (-translate-y-1) and slight scale ups (scale-[1.02]) on product images with opacity fades on text.",
+    "page_transitions": "Soft fade-ins using Framer Motion.",
+    "scroll_effects": "Gentle parallax on hero images and slow staggered fade-ups for product grids. A subtle curved SVG dashed line animating on scroll to represent a bee flight path."
+  },
+  "components_instructions": {
+    "buttons": "Pill-shaped (rounded-full) or sharp rectangular with 1px border. Background transparent with dark text or filled with Rich Walnut (#4A3B32) and Cream text. Hover state: swap background and text color smoothly.",
+    "cards": "Cardless approach preferred. If borders are needed, use a 1px delicate border with generous p-8 padding. Images inside cards should have subtle zoom on hover.",
+    "inputs": "Understated. Border-bottom only, or very light 1px full border. Ample padding.",
+    "navigation": "Transparent background at top, turning to crystal glass (backdrop-blur-xl bg-[#FDFBF7]/80) on scroll. Elegant, spaced-out links."
+  },
+  "layouts": {
+    "general": "Generous white space. Containers typically max-w-7xl. Use padding p-6 to p-24.",
+    "hero": "Editorial layout. Large immersive image with a dark/warm overlay (bg-black/20) or split-screen. H1 taking center stage with elegant serif.",
+    "product_grid": "Bento-style or wide architectural grid. Some items span 2 columns to break monotony.",
+    "story_section": "Alternating text and image blocks, large overlapping images.",
+    "pages": "Ensure responsive layouts for Home, Shop, Product Detail, About Us, Contact, Cart, Checkout, Customer Account, and Auth pages as requested."
+  },
+  "image_urls": {
+    "hero_and_story": [
+      {
+        "url": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Clear glass jar with honey dipper - premium hero product shot."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1590334280249-a8f0c9f46a1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHw0fHxiZWVrZWVwZXIlMjBoYXJ2ZXN0aW5nJTIwaG9uZXklMjBuYXR1cmV8ZW58MHx8fHwxNzg1MzE2NzEwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Beekeeper holding honeycomb frame, great for About Us or Our Process."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1773957949275-da0b3c04647e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwzfHxwdXJlJTIwaG9uZXljb21iJTIwbmF0dXJhbCUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzg1MzE2NzEwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Close-up macro of dripping honeycomb, beautiful textural shot for story or banner."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1653045649098-4fa866974b43?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHx3aWxkZmxvd2VycyUyMG5hdHVyZSUyMGJlZXMlMjBwb2xsZW58ZW58MHx8fHwxNzg1MzE2NzEwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Wildflower field at golden hour, sets the scene for natural origin."
+      }
+    ],
+    "products": [
+      {
+        "url": "https://images.unsplash.com/photo-1654515722385-c684c5331c04?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Honey dip being poured into a wooden bowl, perfect for product detail page or recipe section."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1539313373344-88bbfb9ac83f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHx3aWxkZmxvd2VycyUyMG5hdHVyZSUyMGJlZXMlMjBwb2xsZW58ZW58MHx8fHwxNzg1MzE2NzEwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Honeybee close up on flower, great for 'Care for bees' mission section."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure APCA contrast standards. Rich Walnut text on Cream background provides excellent contrast. Primary Honey color should be used for accents or large text, not small text on light backgrounds.",
+    "focus": "Custom focus rings using the brand's Forest Green (#2A4B3C) with a 2px offset.",
+    "testing": "All interactive elements MUST include data-testid attribute. E.g., data-testid='hero-shop-button'."
+  },
+  "libraries": {
+    "motion": "framer-motion",
+    "icons": "lucide-react",
+    "ui_components": "shadcn/ui primitives with custom styling applied"
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Avoid the 'AI slop' aesthetic. Create depth and an editorial feel.",
+    "DO NOT use Inter, Roboto, or Space Grotesk. Use Playfair Display (or similar serif) and Outfit/Manrope.",
+    "Ensure dark colors are used solidly, NO dark gradients or purple gradients.",
+    "Use glass-morphism effects carefully (backdrop-blur-xl bg-[#FDFBF7]/80) for headers/navs to maintain legibility.",
+    "Do NOT apply 'transition: all' anywhere. Apply transitions explicitly (e.g., transition-colors, transition-transform).",
+    "Do NOT center align the app container in App.css.",
+    "Never use AI assistant emoji characters for icons.",
+    "Every interactive element needs a data-testid attribute.",
+    "Build the UI directly with standard JS (.js/.jsx), do not use TypeScript (.tsx). Provide guidelines for JS structure."
+  ]
+}
