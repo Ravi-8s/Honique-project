@@ -9,7 +9,9 @@ export function AuthProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const { data } = await api.get("/auth/me");
+      // Silence expected 401 from the initial session probe
+      const { data } = await api.get("/auth/me", { validateStatus: (s) => (s >= 200 && s < 300) || s === 401 });
+      if (!data || !data.email) { setUser(false); return null; }
       setUser(data);
       return data;
     } catch {
