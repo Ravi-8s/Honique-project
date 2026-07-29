@@ -165,3 +165,95 @@ body {
   background: rgba(253, 251, 247, 0.82);
   border-bottom: 1px solid rgba(230, 226, 216, 0.6);
 }
+
+/* Ken-burns slow zoom for hero image */
+@keyframes hfKenBurns {
+  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+}
+.hf-kenburns { animation: hfKenBurns 22s ease-in-out infinite alternate; will-change: transform; }
+
+/* Hero bee flight — travels once on load */
+@keyframes hfHeroBee {
+  0%   { transform: translate(-6vw, 60vh) rotate(15deg); opacity: 0; }
+  8%   { opacity: 1; }
+  22%  { transform: translate(22vw, 30vh) rotate(-8deg); }
+  40%  { transform: translate(38vw, 48vh) rotate(10deg); }
+  58%  { transform: translate(58vw, 24vh) rotate(-12deg); }
+  78%  { transform: translate(80vw, 40vh) rotate(6deg); opacity: 1; }
+  100% { transform: translate(108vw, 18vh) rotate(20deg); opacity: 0; }
+}
+.hf-hero-bee {
+  position: absolute; left: 0; top: 0;
+  color: #FDFBF7;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+  animation: hfHeroBee 14s cubic-bezier(0.5, 0.05, 0.45, 0.95) 1.4s both;
+  will-change: transform;
+}
+
+/* Pollen particles drifting upward */
+@keyframes hfPollenDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  10%  { opacity: 0.85; }
+  50%  { transform: translate3d(24px, -55vh, 0) scale(1); opacity: 0.55; }
+  100% { transform: translate3d(-14px, -110vh, 0) scale(0.4); opacity: 0; }
+}
+.hf-pollen {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(242, 208, 107, 0.95);
+  box-shadow: 0 0 10px rgba(242, 208, 107, 0.65);
+  animation: hfPollenDrift linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Scroll indicator hairline */
+@keyframes hfScrollLine {
+  0% { transform: scaleY(0.15); transform-origin: top; opacity: 0.35; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 0.9; }
+  50.01% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0.15); transform-origin: bottom; opacity: 0.35; }
+}
+.hf-scroll-line {
+  display: inline-block;
+  width: 1px;
+  height: 44px;
+  background: currentColor;
+  animation: hfScrollLine 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+
+/* Journey timeline stepper enhancements */
+.hf-hex-badge {
+  position: relative;
+  width: 64px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  background: #FDFBF7;
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  transition: transform 400ms ease, background-color 400ms ease;
+}
+.hf-hex-badge::before {
+  content: "";
+  position: absolute; inset: 4px;
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  background: #FAF8F5;
+  z-index: 0;
+}
+.hf-hex-badge > * { position: relative; z-index: 1; }
+.hf-journey-step:hover .hf-hex-badge { transform: translateY(-4px); }
+.hf-journey-step:hover .hf-hex-badge::before { background: #F2D06B; }
+
+/* Product card hover lift */
+.hf-product-card { transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hf-product-card:hover { transform: translateY(-4px); }
+
+/* Button subtle arrow shift */
+.hf-cta-arrow { transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hf-btn-primary:hover .hf-cta-arrow, .hf-cta-link:hover .hf-cta-arrow { transform: translateX(4px); }
+
+/* Reveal on scroll (used via IntersectionObserver polyfill-free approach with animation-delay) */
+@keyframes hfReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hf-reveal { animation: hfReveal 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }

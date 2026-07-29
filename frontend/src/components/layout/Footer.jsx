@@ -60,9 +60,6 @@ export default function Footer() {
           <h4 className="text-xs tracking-[0.28em] uppercase text-[#FDFBF7]/70 mb-6">Shop</h4>
           <ul className="space-y-3 text-sm">
             <li><Link to="/shop" className="hover:text-[#E5A93B] transition-colors">All Honey</Link></li>
-            <li><Link to="/shop?category=Raw" className="hover:text-[#E5A93B] transition-colors">Raw</Link></li>
-            <li><Link to="/shop?category=Single%20Origin" className="hover:text-[#E5A93B] transition-colors">Single Origin</Link></li>
-            <li><Link to="/shop?category=Reserve" className="hover:text-[#E5A93B] transition-colors">Reserve</Link></li>
           </ul>
         </div>
         <div>

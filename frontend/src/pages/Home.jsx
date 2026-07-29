@@ -3,29 +3,30 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Leaf, ShieldCheck, HandHeart, Sparkles } from "lucide-react";
 import api from "@/lib/api";
 import ProductCard from "@/components/shared/ProductCard";
-import HoneycombPattern from "@/components/shared/HoneycombPattern";
 import BeeIcon from "@/components/shared/BeeIcon";
+import HeroBee from "@/components/shared/HeroBee";
+import PollenParticles from "@/components/shared/PollenParticles";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const JOURNEY = [
-  { label: "Flower", body: "Wildflower meadows selected for pollen diversity and pesticide-free soil." },
-  { label: "Bee",    body: "Native colonies foraging within a two-kilometre radius of our hives." },
-  { label: "Hive",   body: "Cedar-lined boxes, hand-inspected each morning by our beekeepers." },
-  { label: "Harvest",body: "Small-batch, cold-pressed, unheated — never above 40°C." },
-  { label: "Home",   body: "Sealed in amber glass and delivered to your table within thirty days." },
+  { label: "Flower", body: "It begins with the flower. Nectar gathered from the natural world, on the bee's own terms." },
+  { label: "Bee", body: "Bees do what bees do — quietly, unhurried, following a rhythm older than us." },
+  { label: "Hive", body: "Honey ripens inside the hive: patient, undisturbed, complete on its own." },
+  { label: "Harvest", body: "Gathered with care, so nothing that makes honey honey is lost along the way." },
+  { label: "Home", body: "Sealed with intention and sent your way. From the hive to your home." },
 ];
 
 const TESTIMONIALS = [
-  { name: "Amelia R.", place: "London",   quote: "The Manuka Reserve is unlike any honey I've tasted. Every jar feels like a small ritual." },
-  { name: "Jonas K.",  place: "Copenhagen", quote: "You can taste the wildflowers. The packaging is museum-grade. This is the real thing." },
-  { name: "Priya S.",  place: "Bengaluru", quote: "The Wildflower Raw is our family staple now. Deeply floral, deeply comforting." },
+  { name: "Amelia R.", place: "London", quote: "Every jar feels like a small ritual — one I look forward to each morning." },
+  { name: "Jonas K.", place: "Copenhagen", quote: "The packaging is museum-grade. And you can taste the difference the moment it hits your spoon." },
+  { name: "Priya S.", place: "Bengaluru", quote: "It has become our family staple. Warm, honest and deeply comforting." },
 ];
 
 const FAQS = [
-  { q: "Is your honey raw and unfiltered?", a: "Yes. Every jar is cold-extracted below 40°C and lightly strained to preserve pollen, enzymes and aroma." },
-  { q: "Where do the bees forage?", a: "Within a two-kilometre radius of our family apiary, across certified pesticide-free meadows and forested hills." },
-  { q: "How long does honey keep?", a: "Indefinitely, when stored away from direct sunlight. Natural crystallisation is a sign of purity." },
-  { q: "Do you ship internationally?", a: "Yes. Complimentary shipping is included on orders over $60 worldwide." },
+  { q: "Is your honey pure?", a: "Yes. Nothing is added and nothing is taken away. Just honey, exactly as the bees made it." },
+  { q: "How do you care for the bees?", a: "Everything we do starts with the wellbeing of the colony. We follow the pace of the hive, not the other way around." },
+  { q: "How long does honey keep?", a: "Indefinitely, when stored away from direct sunlight. Natural crystallisation is a sign of purity, not spoilage." },
+  { q: "Do you ship internationally?", a: "Yes — we deliver worldwide, with complimentary shipping on orders over $60." },
 ];
 
 export default function Home() {
@@ -39,73 +40,76 @@ export default function Home() {
 
   return (
     <div data-testid="home-page">
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="grid md:grid-cols-12 gap-0 min-h-[calc(100vh-104px)]">
-          <div className="md:col-span-6 relative flex items-center px-6 md:px-16 py-16 md:py-0 z-10">
-            <HoneycombPattern opacity={0.08} />
-            <div className="relative hf-fade-up max-w-xl">
-              <div className="flex items-center gap-3 text-xs tracking-[0.32em] uppercase text-[#8A837A]">
-                <span className="w-8 h-px bg-[#E5A93B]" />
-                <span>Est. 2014 · Family Apiary</span>
-              </div>
-              <h1 className="font-serif mt-8 text-5xl md:text-6xl lg:text-7xl leading-[1.02] text-[#2D2D2D] tracking-tight">
-                Slow honey,<br/>
-                <span className="italic text-[#4A3B32]">gathered gently.</span>
-              </h1>
-              <p className="mt-8 text-lg text-[#4A3B32]/80 leading-relaxed max-w-md">
-                Cold-pressed, unfiltered honey from a single family apiary. From the hive to your home in thirty days or less.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/shop"
-                  data-testid="hero-shop-button"
-                  className="hf-btn-primary inline-flex items-center gap-3 rounded-full px-8 py-4 text-xs tracking-[0.28em] uppercase"
-                >
-                  Shop the Collection <ArrowRight size={16} />
-                </Link>
-                <Link
-                  to="/about"
-                  data-testid="hero-story-button"
-                  className="text-xs tracking-[0.28em] uppercase text-[#4A3B32] border-b border-[#4A3B32] pb-1 hover:text-[#E5A93B] hover:border-[#E5A93B] transition-colors"
-                >
-                  Our Story
-                </Link>
-              </div>
-              <div className="mt-14 grid grid-cols-3 gap-8 max-w-md">
-                {[
-                  { k: "42", l: "hive colonies" },
-                  { k: "18mo", l: "cellar aged" },
-                  { k: "40°C", l: "max temperature" },
-                ].map((s) => (
-                  <div key={s.l}>
-                    <div className="font-serif text-3xl text-[#4A3B32]">{s.k}</div>
-                    <div className="text-[10px] tracking-[0.28em] uppercase text-[#8A837A] mt-2">{s.l}</div>
-                  </div>
-                ))}
-              </div>
+      {/* HERO — cinematic full-bleed, editorial */}
+      <section className="relative -mt-20 h-[100svh] min-h-[640px] overflow-hidden bg-[#1a0f08] text-[#FDFBF7]">
+        {/* Background image */}
+        <img
+          src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=90"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover hf-kenburns"
+        />
+        {/* Warm cinematic overlays */}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#1a0f08]/78 via-[#1a0f08]/35 to-[#1a0f08]/70" />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 65% 40%, rgba(255, 200, 90, 0.18) 0%, transparent 55%)" }} />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(26,15,8,0.55) 100%)" }} />
+
+        <PollenParticles count={16} />
+        <HeroBee />
+
+        {/* Content */}
+        <div className="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center">
+          <div className="max-w-3xl hf-fade-up">
+            <div className="flex items-center gap-4 text-[10px] tracking-[0.42em] uppercase text-[#F2D06B]">
+              <span className="w-10 h-px bg-[#F2D06B]" />
+              <span>Hive to Home · EST. 2024</span>
+            </div>
+            <h1 className="mt-8 font-serif text-6xl md:text-8xl lg:text-[7.5rem] leading-[0.94] tracking-tight">
+              Honey,
+              <br />
+              <span className="italic text-[#F2D06B]">as it was meant to be.</span>
+            </h1>
+            <p className="mt-10 max-w-md text-lg leading-relaxed text-[#FDFBF7]/85">
+              Nothing added. Nothing taken away. Just honey — quiet, unhurried and honest.
+            </p>
+            <div className="mt-12 flex flex-wrap items-center gap-6">
+              <Link
+                to="/shop"
+                data-testid="hero-shop-button"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#FDFBF7] text-[#2D2D2D] px-8 py-4 text-[11px] tracking-[0.32em] uppercase hover:bg-[#F2D06B] transition-colors duration-500"
+              >
+                Discover the Honey
+                <ArrowRight size={16} className="hf-cta-arrow" />
+              </Link>
+              <Link
+                to="/about"
+                data-testid="hero-story-button"
+                className="hf-cta-link group inline-flex items-center gap-3 text-[11px] tracking-[0.32em] uppercase text-[#FDFBF7] border-b border-[#FDFBF7]/60 pb-1 hover:text-[#F2D06B] hover:border-[#F2D06B] transition-colors duration-500"
+              >
+                Our Philosophy
+                <ArrowRight size={14} className="hf-cta-arrow" />
+              </Link>
             </div>
           </div>
-          <div className="md:col-span-6 relative min-h-[70vh]">
-            <img
-              src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=85"
-              alt="Honey jar with dipper"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#FDFBF7]/40" />
-            <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 bg-[#FDFBF7]/95 px-6 py-5 max-w-[240px]">
-              <p className="text-[10px] tracking-[0.32em] uppercase text-[#8A837A]">Tagline</p>
-              <p className="font-serif text-2xl text-[#2D2D2D] mt-2">Hive to Home</p>
-            </div>
-            <span className="absolute top-10 right-10 text-[#E5A93B] hf-bee"><BeeIcon size={28} /></span>
-          </div>
+        </div>
+
+        {/* Scroll cue */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-[#FDFBF7]/75">
+          <span className="text-[10px] tracking-[0.42em] uppercase">Scroll</span>
+          <span className="hf-scroll-line" />
+        </div>
+
+        {/* Small brand mark, bottom right — anchors the composition */}
+        <div className="hidden md:flex absolute bottom-8 right-8 z-10 items-center gap-2 text-[#FDFBF7]/60">
+          <BeeIcon size={16} />
+          <span className="text-[10px] tracking-[0.42em] uppercase">Honique Farms</span>
         </div>
       </section>
 
       {/* MARQUEE */}
       <section aria-hidden="true" className="border-y border-[#E6E2D8] bg-[#FAF8F5] overflow-hidden">
         <div className="hf-marquee-track py-5 text-xs tracking-[0.4em] uppercase text-[#8A837A]">
-          {[..."Raw · Unfiltered · Small-batch · Cold-pressed · Ethically harvested · Amber glass · Certified organic · ".repeat(4)].join("")}
+          {[..."Hive to Home · Nothing Added · Slow Honey · Amber Glass · Made by Bees · ".repeat(6)].join("")}
         </div>
       </section>
 
@@ -120,7 +124,7 @@ export default function Home() {
             View all <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
           {featured.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
         </div>
       </section>
@@ -131,20 +135,20 @@ export default function Home() {
           <div>
             <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">Why Honique</p>
             <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] leading-tight tracking-tight">
-              A commitment to purity, worn on every jar.
+              A quieter promise, kept in every jar.
             </h2>
             <p className="mt-6 text-[#4A3B32]/80 max-w-md leading-relaxed">
-              We do less to our honey than most. No heat, no ultra-filtration, no adulteration. Just raw honey, jarred close to the source.
+              We keep things simple. Honey — made by bees, sealed close to the source, and shared with you exactly as it is.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { icon: <Leaf size={20} />,      title: "Wild-forage", body: "Bees roam certified pesticide-free meadows." },
-              { icon: <ShieldCheck size={20} />, title: "Third-party tested", body: "Every batch lab-verified for purity." },
-              { icon: <HandHeart size={20} />, title: "Bee-first care",  body: "Colonies are inspected, never overworked." },
-              { icon: <Sparkles size={20} />, title: "Cold-pressed",   body: "Never heated above 40°C. Enzymes intact." },
+              { icon: <Leaf size={20} />, title: "Pure Honey", body: "Nothing added. Nothing taken away." },
+              { icon: <HandHeart size={20} />, title: "Bee Care", body: "Bees come first. We follow their pace, always." },
+              { icon: <Sparkles size={20} />, title: "From the Hive", body: "Sealed close to source, so every jar tastes as it should." },
+              { icon: <ShieldCheck size={20} />, title: "Quiet Trust", body: "We only tell you what we can stand behind, jar by jar." },
             ].map((f) => (
-              <div key={f.title} className="p-8 border border-[#E6E2D8] bg-[#FDFBF7]">
+              <div key={f.title} className="p-8 border border-[#E6E2D8] bg-[#FDFBF7] transition-colors duration-500 hover:bg-[#FAF8F5]">
                 <span className="text-[#E5A93B]">{f.icon}</span>
                 <h3 className="mt-4 font-serif text-xl text-[#2D2D2D]">{f.title}</h3>
                 <p className="mt-2 text-sm text-[#8A837A] leading-relaxed">{f.body}</p>
@@ -160,15 +164,15 @@ export default function Home() {
           <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">The Journey</p>
           <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] leading-tight tracking-tight">Hive to Home, in five careful acts.</h2>
         </div>
-        <div className="mt-16 grid md:grid-cols-5 gap-10 md:gap-6 relative">
+        <div className="mt-16 grid md:grid-cols-5 gap-12 md:gap-8 relative">
           <div className="hidden md:block absolute top-8 left-[10%] right-[10%] hf-dashed" />
           {JOURNEY.map((step, i) => (
-            <div key={step.label} className="relative">
-              <div className="w-16 h-16 flex items-center justify-center bg-[#FDFBF7] border border-[#E6E2D8] hf-hex-clip mx-auto">
-                <span className="font-serif text-2xl text-[#E5A93B]">{i + 1}</span>
+            <div key={step.label} className="relative hf-journey-step" style={{ animation: `hfReveal 800ms ${i * 90}ms cubic-bezier(0.2, 0.7, 0.2, 1) both` }}>
+              <div className="hf-hex-badge mx-auto">
+                <span className="font-serif text-2xl text-[#4A3B32]">{i + 1}</span>
               </div>
               <h3 className="mt-6 font-serif text-xl text-[#2D2D2D] text-center">{step.label}</h3>
-              <p className="mt-2 text-sm text-[#8A837A] text-center leading-relaxed">{step.body}</p>
+              <p className="mt-3 text-sm text-[#8A837A] text-center leading-relaxed max-w-[22ch] mx-auto">{step.body}</p>
             </div>
           ))}
         </div>
@@ -187,13 +191,13 @@ export default function Home() {
           <div className="p-12 md:p-20 flex flex-col justify-center">
             <p className="text-xs tracking-[0.32em] uppercase text-[#E5A93B]">Our Commitment</p>
             <h2 className="mt-6 font-serif text-4xl md:text-5xl leading-tight tracking-tight">
-              We measure success in the health of our bees.
+              We measure success in the care behind every jar.
             </h2>
             <p className="mt-6 text-[#FDFBF7]/80 leading-relaxed max-w-md">
-              For a decade, we have kept the same core colonies. We harvest only what the hive can afford to give. Everything else — the branding, the packaging, the shipping — follows this principle.
+              We take only what the hive can spare. Everything else about how we work — the way we tend our bees, the way each jar is sealed — follows quietly from that single principle.
             </p>
-            <Link to="/about" data-testid="commitment-link" className="mt-10 inline-flex items-center gap-3 text-xs tracking-[0.28em] uppercase text-[#E5A93B] border-b border-[#E5A93B] pb-1 self-start hover:text-[#FDFBF7] hover:border-[#FDFBF7] transition-colors">
-              Read our story <ArrowRight size={14} />
+            <Link to="/about" data-testid="commitment-link" className="hf-cta-link mt-10 inline-flex items-center gap-3 text-xs tracking-[0.28em] uppercase text-[#E5A93B] border-b border-[#E5A93B] pb-1 self-start hover:text-[#FDFBF7] hover:border-[#FDFBF7] transition-colors duration-500">
+              Read our story <ArrowRight size={14} className="hf-cta-arrow" />
             </Link>
           </div>
         </div>

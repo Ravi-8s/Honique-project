@@ -6,7 +6,7 @@ import ProductCard from "@/components/shared/ProductCard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 
-const CATEGORIES = ["all", "Raw", "Single Origin", "Reserve"];
+const CATEGORIES = ["all"];
 
 export default function Shop() {
   const [products, setProducts] = useState([]);
@@ -41,7 +41,7 @@ export default function Shop() {
       <header className="mb-14">
         <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">Shop</p>
         <h1 className="mt-4 font-serif text-5xl md:text-6xl text-[#2D2D2D] tracking-tight">The Collection</h1>
-        <p className="mt-4 max-w-lg text-[#8A837A] leading-relaxed">A small, considered library of single-origin and small-batch honeys.</p>
+        <p className="mt-4 max-w-lg text-[#8A837A] leading-relaxed">A small, considered library of honey. Made simply. Kept honestly.</p>
       </header>
 
       {/* Filters */}
@@ -58,7 +58,7 @@ export default function Shop() {
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.length > 1 && CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"

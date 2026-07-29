@@ -17,6 +17,7 @@ export default function Navbar() {
   const { count } = useCart();
   const { user } = useAuth();
   const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,18 +31,25 @@ export default function Navbar() {
   return (
     <header
       data-testid="site-header"
-      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${scrolled ? "hf-nav-glass" : "bg-transparent"}`}
+      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-500 ${scrolled ? "hf-nav-glass" : "bg-transparent"}`}
     >
-      {/* announcement strip */}
-      <div className="bg-[#4A3B32] text-[#FDFBF7] text-[11px] tracking-[0.28em] uppercase py-2 text-center">
-        Complimentary delivery on orders over $60 · Small-batch, hand-poured
-      </div>
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 h-20">
+      <nav
+        className={`max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 h-20 transition-colors duration-500 ${
+          isHome && !scrolled ? "text-[#FDFBF7]" : "text-[#2D2D2D]"
+        }`}
+      >
         <Link to="/" className="flex items-center gap-3 group" data-testid="brand-link">
-          <span className="text-[#E5A93B] hf-bee inline-flex"><BeeIcon size={26} /></span>
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-lg tracking-[0.18em] text-[#2D2D2D]">HONIQUE</span>
-            <span className="font-serif text-[10px] tracking-[0.35em] text-[#8A837A] uppercase">Farms</span>
+          <span className={`inline-flex hf-bee transition-colors duration-500 ${isHome && !scrolled ? "text-[#F2D06B]" : "text-[#E5A93B]"}`}>
+            <BeeIcon size={26} />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-serif text-lg tracking-[0.22em]">HONIQUE FARMS</span>
+            <span className={`text-[9px] tracking-[0.38em] uppercase mt-0.5 transition-colors duration-500 ${isHome && !scrolled ? "text-[#FDFBF7]/75" : "text-[#8A837A]"}`}>
+              Hive to Home
+            </span>
+            <span className={`text-[9px] tracking-[0.42em] uppercase transition-colors duration-500 ${isHome && !scrolled ? "text-[#FDFBF7]/60" : "text-[#8A837A]"}`}>
+              EST. 2024
+            </span>
           </span>
         </Link>
 
@@ -52,7 +60,7 @@ export default function Navbar() {
                 to={item.to}
                 data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={({ isActive }) =>
-                  `text-xs tracking-[0.28em] uppercase transition-colors ${isActive ? "text-[#4A3B32]" : "text-[#2D2D2D]/70 hover:text-[#4A3B32]"}`
+                  `text-xs tracking-[0.32em] uppercase transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-70 hover:opacity-100"}`
                 }
               >
                 {item.label}
@@ -62,21 +70,26 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-5">
-          <Link to="/shop" aria-label="Search" data-testid="nav-search" className="hidden md:inline-flex text-[#4A3B32] hover:text-[#2A4B3C] transition-colors">
+          <Link to="/shop" aria-label="Search" data-testid="nav-search" className="hidden md:inline-flex hover:opacity-60 transition-opacity duration-300">
             <Search size={18} />
           </Link>
           <Link
             to={user && user !== false ? "/account" : "/login"}
             aria-label="Account"
             data-testid="nav-account"
-            className="text-[#4A3B32] hover:text-[#2A4B3C] transition-colors"
+            className="hover:opacity-60 transition-opacity duration-300"
           >
             <User size={18} />
           </Link>
-          <Link to="/cart" aria-label="Cart" data-testid="nav-cart" className="relative text-[#4A3B32] hover:text-[#2A4B3C] transition-colors">
+          <Link to="/cart" aria-label="Cart" data-testid="nav-cart" className="relative hover:opacity-60 transition-opacity duration-300">
             <ShoppingBag size={18} />
             {count > 0 && (
-              <span data-testid="cart-count" className="absolute -top-2 -right-3 text-[10px] bg-[#E5A93B] text-[#2D2D2D] rounded-full px-1.5 min-w-[18px] text-center">
+              <span
+                data-testid="cart-count"
+                className={`absolute -top-2 -right-3 text-[10px] rounded-full px-1.5 min-w-[18px] text-center transition-colors duration-500 ${
+                  isHome && !scrolled ? "bg-[#F2D06B] text-[#2D2D2D]" : "bg-[#E5A93B] text-[#2D2D2D]"
+                }`}
+              >
                 {count}
               </span>
             )}
@@ -84,7 +97,7 @@ export default function Navbar() {
           <button
             type="button"
             data-testid="nav-mobile-toggle"
-            className="md:hidden text-[#4A3B32]"
+            className="md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Menu"
           >

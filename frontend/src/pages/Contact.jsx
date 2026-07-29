@@ -7,9 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const FAQS = [
-  { q: "How can I track my order?", a: "You will receive an email with tracking details within 24 hours of dispatch." },
-  { q: "Can I visit the apiary?", a: "Yes. We host small tours twice a month by appointment — write to us and we will arrange it." },
-  { q: "Do you offer wholesale?", a: "We work with a small number of restaurants, cafés and stockists. Please email wholesale@honique.farm." },
+  { q: "How can I track my order?", a: "You will receive an email with tracking details once your order is on its way." },
+  { q: "Can I visit?", a: "Yes — small visits are welcome by appointment. Please write to us and we'll be in touch." },
+  { q: "Do you offer wholesale?", a: "We work with a small number of stockists. Please email wholesale@honique.farm." },
   { q: "What is your return policy?", a: "Unopened jars can be returned within 30 days for a full refund." },
 ];
 

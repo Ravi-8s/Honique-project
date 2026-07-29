@@ -1,0 +1,34 @@
+{
+  "summary": "Iteration 2 verification for Honique Farms refinements. Backend: 22/22 pytest tests PASS — confirmed 2-product catalog (honey-small $28/250g, honey-large $46/500g, category 'Honey' only), old slugs return 404, ingredients=['Honey'], no forbidden claims in product docs, auth/orders/coupon HIVE10/wishlist/addresses/profile/newsletter/contact regressions all pass. Frontend: announcement bar removed; nav brand shows HONIQUE FARMS + Hive to Home + EST. 2024; new cinematic hero with H1 'Honey, as it was meant to be.' + hero-shop-button/hero-story-button; Why cards renamed to Pure Honey/Bee Care/From the Hive/Quiet Trust; marquee & journey no longer mention cold-pressed/40°C/2km/cedar-lined/thirty days; Shop shows exactly 2 products; About H1 is 'Made simply. Kept honestly.' with values list and correct quote+attribution; Contact FAQ says 'Can I visit?'; PDP has no 'Third-party lab tested'; scroll-to-top works (scrollY=0 after nav from bottom of home to Contact); cart add + login regression pass. ONE VIOLATION: Footer still contains 'Slow, unhurried honey from our family apiary.' — the phrase 'family apiary' was required to be removed anywhere on the site.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Footer.jsx (line 36)", "issue": "Footer still contains 'family apiary' text: 'Hive to Home. Slow, unhurried honey from our family apiary.' — violates removal-of-unsupported-claims requirement (spec: 'No Family Apiary anywhere on the site').", "selector": "footer p", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_honique.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Edit /app/frontend/src/components/layout/Footer.jsx line 36: replace 'Slow, unhurried honey from our family apiary.' with something like 'Slow, unhurried honey — hive to home.' to remove the 'family apiary' claim."
+  ],
+  "critical_code_review_comments": [
+    "Backend seed_data cleanup via delete_many({'slug': {'$nin': valid_slugs}}) correctly removed all 6 legacy products; new upsert of honey-small/honey-large works.",
+    "Frontend redesign is clean: cinematic hero with italic serif emphasis renders correctly, ken-burns image works, brand block color inverts on hero.",
+    "ScrollToTop component works — scroll reset verified going from scrollY 4784 -> 0 on route change.",
+    "Only miss vs spec: 'family apiary' string in Footer.jsx was not updated in this iteration."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_honique.py (rewritten for 2-product catalog: 22 tests, all pass)"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "~96% (23/24 checks; 1 forbidden claim remains in Footer)"},
+  "test_credentials": "admin@honique.farm / Admin@Honique2026 and sarah@honique.farm / Sarah@Honique2026 — both verified. Coupon HIVE10 gives 10% off (subtotal 74 -> discount 7.4 -> total 66.6 verified).",
+  "seed_data_creation": "None — backend auto-seeds on startup and prunes stale products.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend suite at /app/backend/tests/test_honique.py — pytest -v. Only remaining fix expected: Footer.jsx line 36 'family apiary' text. After fix, just re-scan home_html for the string 'family apiary' — no other regressions expected.",
+  "rca of the issue": "Footer.jsx tagline copy was not part of the refactor performed in this iteration. All other pages (Home hero, Home commitment paragraph, About, Shop, Contact, PDP, Journey, Why) were rewritten to drop forbidden claims, but the shared Footer component was overlooked."
+}

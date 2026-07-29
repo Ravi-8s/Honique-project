@@ -7,10 +7,10 @@ export default function About() {
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28">
         <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">Our Story</p>
         <h1 className="mt-6 font-serif text-5xl md:text-7xl text-[#2D2D2D] leading-[1.02] tracking-tight max-w-4xl">
-          A single family apiary, tending forty-two hives.
+          Made simply. Kept honestly.
         </h1>
         <p className="mt-8 max-w-2xl text-lg text-[#4A3B32]/80 leading-relaxed">
-          Honique Farms began in 2014 with three colonies at the edge of a wildflower meadow. A decade later, we have grown slowly — never past what our bees, our land, and our hands can carry.
+          Honique Farms exists for one reason — to share honey the way it was always meant to be. Nothing added. Nothing taken away. Just what the bees made, brought carefully from the hive to your home.
         </p>
       </section>
 
@@ -26,17 +26,17 @@ export default function About() {
       {/* Values */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-24 md:py-32 grid md:grid-cols-2 gap-16">
         <div>
-          <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">Our Values</p>
-          <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] leading-tight tracking-tight">Bees before yield.</h2>
+          <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">What We Stand For</p>
+          <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] leading-tight tracking-tight">Honey, and nothing else.</h2>
         </div>
         <div className="space-y-10">
           {[
-            { title: "Sustainable beekeeping", body: "We keep native colonies and never truck them across regions. Each hive stays in one place, all four seasons." },
-            { title: "Natural harvesting", body: "Honey is cold-extracted, gravity-strained, and jarred within days. Nothing is heated, adulterated, or ultra-filtered." },
-            { title: "Quality standards", body: "Every batch is third-party lab tested for purity, pollen composition and residue. Certificates are available on request." },
-            { title: "Care for bees", body: "We leave the hive enough honey to overwinter, and never treat with synthetic acaricides." },
-            { title: "Farm values", body: "Small teams, fair wages, no middlemen. Every jar you receive was touched by no more than four hands." },
-            { title: "Brand mission", body: "To make raw, honest honey feel like the everyday luxury it always was." },
+            { title: "Pure Honey", body: "No shortcuts. No additives. Just honey, exactly as the bees intended it." },
+            { title: "Natural Process", body: "We follow the rhythm of the hive. Nothing is rushed, nothing is forced." },
+            { title: "Bee Care", body: "The wellbeing of our bees comes first — before yield, before scale, before everything." },
+            { title: "Quality", body: "Every jar is held to a single standard: is this how we would want our own honey to be?" },
+            { title: "Trust", body: "We only tell you what we can stand behind. If it is not true of every jar, we do not claim it." },
+            { title: "Hive to Home", body: "From the moment honey leaves the hive to the moment it reaches your table, it is handled with care." },
           ].map((v) => (
             <div key={v.title} className="pb-8 border-b border-[#E6E2D8] last:border-0">
               <h3 className="font-serif text-2xl text-[#2D2D2D]">{v.title}</h3>
@@ -51,10 +51,10 @@ export default function About() {
         <div className="max-w-4xl mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
           <p className="text-xs tracking-[0.32em] uppercase text-[#E5A93B]">A promise</p>
           <blockquote className="mt-8 font-serif text-3xl md:text-5xl leading-tight tracking-tight">
-            "We measure success not in jars sold, but in the health of our bees and the honesty of what's inside each jar."
+            "Honey is a small thing. It deserves to be made with care."
           </blockquote>
-          <p className="mt-8 text-xs tracking-[0.28em] uppercase text-[#FDFBF7]/70">— Elena Whitcombe, Founder</p>
-          <Link to="/shop" data-testid="about-shop-cta" className="mt-12 inline-flex items-center gap-3 rounded-full border border-[#E5A93B] text-[#E5A93B] px-8 py-4 text-xs tracking-[0.28em] uppercase hover:bg-[#E5A93B] hover:text-[#2A4B3C] transition-colors">
+          <p className="mt-8 text-xs tracking-[0.28em] uppercase text-[#FDFBF7]/70">— The Honique Farms team</p>
+          <Link to="/shop" data-testid="about-shop-cta" className="mt-12 inline-flex items-center gap-3 rounded-full border border-[#E5A93B] text-[#E5A93B] px-8 py-4 text-xs tracking-[0.28em] uppercase hover:bg-[#E5A93B] hover:text-[#2A4B3C] transition-colors duration-500">
             Shop the collection
           </Link>
         </div>

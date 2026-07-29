@@ -137,7 +137,7 @@ export default function ProductDetail() {
               </button>
             </div>
 
-            <p className="mt-4 text-xs text-[#8A837A]">Complimentary shipping on orders over $60 · Third-party lab tested</p>
+            <p className="mt-4 text-xs text-[#8A837A]">Complimentary shipping on orders over $60</p>
 
             {/* Details */}
             <Tabs defaultValue="benefits" className="mt-12">
