@@ -1,4 +1,4 @@
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
 import { HOME } from '@/constants/testIds';
 import { useCart } from '@/context/CartContext';
@@ -24,6 +24,9 @@ export const CartDrawer = () => {
           <SheetTitle className="font-serif-editorial text-[24px] tracking-tight text-[#1A1A1A]">
             Your selection
           </SheetTitle>
+          <SheetDescription className="sr-only">
+            Review the honey you&apos;ve added, adjust quantities and proceed to checkout.
+          </SheetDescription>
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto px-8 py-6" style={{ maxHeight: 'calc(100vh - 260px)' }}>
