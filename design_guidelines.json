@@ -1,0 +1,127 @@
+{
+  "theme": "light",
+  "typography": {
+    "headings": {
+      "font_family": "Cormorant Garamond, serif",
+      "weights": ["400", "500", "600", "700"],
+      "styles": ["normal", "italic"],
+      "usage": "H1, H2, H3, large editorial text. Use italic selectively for gold accents (e.g., 'From our hives to your home.'). Use tracking-tight or tracking-tighter."
+    },
+    "body": {
+      "font_family": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"],
+      "usage": "Body text, UI elements, labels, buttons. Use tracking-wide for overlines/labels."
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#F5EDDF",
+      "secondary": "#EFE6D5",
+      "drawer": "#FAEDE3"
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#4A4A4A",
+      "light": "#FFFFFF"
+    },
+    "brand": {
+      "charcoal": "#1A1A1A",
+      "gold": "#C5A059",
+      "gold_hover": "#B38F48"
+    },
+    "borders": {
+      "subtle": "rgba(26, 26, 26, 0.1)"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "0 10px 40px -10px rgba(0,0,0,0.08)",
+      "card_hover": "0 20px 40px -10px rgba(0,0,0,0.12)"
+    },
+    "radii": {
+      "button": "9999px",
+      "card": "0px", 
+      "image": "0px"
+    },
+    "textures": "Subtle noise overlay to enhance the organic, natural feel. No heavy gradients."
+  },
+  "layouts": {
+    "spacing": "Generous. Use py-24 or py-32 for section padding. Gap-12 or gap-16 between grid items.",
+    "grid_system": "Custom 12-column or simple 50/50 splits. Max width 8xl (max-w-[90rem]).",
+    "hero": "Height 70-75vh. Clean background (#F5EDDF). Center aligned or elegant asymmetrical composition. Large text, single premium product visual.",
+    "featured_products": "Two large product cards. Symmetrical 2-column grid on desktop (grid-cols-1 md:grid-cols-2).",
+    "hive_to_home": "Vertical timeline flow or staggered grid with beautiful spacing."
+  },
+  "motion": {
+    "libraries": ["framer-motion", "lenis"],
+    "hero_reveal": "Masked line-by-line text reveal on load. Slow, elegant, confident.",
+    "scroll_animations": "Staggered fade-up (y: 30, opacity: 0) on scroll. Subtle scale (1 to 1.05) on images.",
+    "micro_interactions": "Buttons lift 2-4px with soft shadow. Image hover zoom 2-3% without distorting wrapper. Nav links get an elegant underline.",
+    "bee_mascot": "One subtle animation of a realistic bee following a dotted SVG path."
+  },
+  "components": {
+    "navigation": "Sticky, cream background (#F5EDDF) with high opacity and slight blur (backdrop-blur-md bg-[#F5EDDF]/90). NO announcement bar. Left: Logo, Hive to Home, EST. 2024. Center: Shop, Our Story, Contact. Right: Search, Account, Bag.",
+    "buttons": "Pill-shaped (rounded-full). Primary: Dark charcoal background (#1A1A1A), white text. Secondary: Outline with charcoal text. Hover: slight lift, smooth color transition.",
+    "product_cards": "No border radius (sharp edges for editorial feel). Large image, Name, Weight, Price, short description. Add to Cart button.",
+    "marquee": "Slow moving, serif text, low contrast (e.g., charcoal text at 20% opacity on cream background).",
+    "cart_drawer": "Slide-in from right. Clean cream background. Items list with quantity +/- and remove."
+  },
+  "accessibility": {
+    "contrast": "Ensure charcoal text on cream meets WCAG AAA. Gold text should be legible or used at large sizes.",
+    "focus": "Custom focus rings (charcoal).",
+    "reduced_motion": "Respect prefers-reduced-motion for all framer-motion animations."
+  },
+  "media": {
+    "image_urls": {
+      "hero_product": {
+        "url": "https://images.unsplash.com/photo-1694457331480-b709d8496b1a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwbWluaW1hbGlzdCUyMGhvbmV5JTIwamFyJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzg0NjAxNzk4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Honey jar on a wooden table, used for the hero product visual."
+      },
+      "featured_product_1": {
+        "url": "https://images.pexels.com/photos/18581552/pexels-photo-18581552.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Natural honey jar on decorated table."
+      },
+      "featured_product_2": {
+        "url": "https://images.pexels.com/photos/35310735/pexels-photo-35310735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Stylish premium transparent honey jar."
+      },
+      "bee_mascot": {
+        "url": "https://images.unsplash.com/photo-1642039128639-a47327f74cc1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxIb25leWJlZSUyMGNsb3NlLXVwfGVufDB8fHx8MTc4MjYwNjU0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Realistic honey bee sitting on a flower."
+      },
+      "hive_to_home_bee": {
+        "url": "https://images.unsplash.com/photo-1621517883002-eceec1c4a3a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxIb25leWJlZSUyMGNsb3NlLXVwfGVufDB8fHx8MTc4MjYwNjU0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Yellow and black bee on yellow flower, for the timeline."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Ensure all frontend files are .js (using JSX) as specified by the system. Do not create .tsx files.",
+    "Install required dependencies: framer-motion, @studio-freight/lenis (or lenis), lucide-react.",
+    "Font installation: Import 'Cormorant Garamond' and 'Outfit' from Google Fonts in index.html or global css.",
+    "Hero Section: Build a kinetic text reveal using framer-motion. Split the text into lines and animate them up from a masked container (overflow-hidden). The layout should NOT use a full-screen background image. Use the #F5EDDF background.",
+    "Navigation: Make it sticky. Left side: HONIQUE FARMS / HIVE TO HOME / EST. 2024. Center: SHOP / OUR STORY / CONTACT. Right: Search / Account / Bag. Do not use an announcement bar.",
+    "Products: Design specifically for exactly TWO featured products side-by-side on desktop. Include Add to Cart buttons that open a cart drawer.",
+    "Cart Drawer: Implement a stateful cart drawer. Include Quantity +/-, Remove, Subtotal. Connect cart actions and newsletter signup to MongoDB via a backend API.",
+    "Manifesto/Story: Create a numbered list (01, 02, 03) focusing on Pure Honey, Quality, Trust, Bee Care, Hive to Home, Craftsmanship. Remove fictional claims.",
+    "Bee Animation: Add one floating realistic bee element along a dotted SVG path using framer-motion.",
+    "Marquee: Implement a single, slow editorial marquee using framer-motion or CSS animations. Low contrast text.",
+    "Avoid Shadcn for layout: Use pure HTML + Tailwind for marketing layouts to ensure bespoke editorial feel. You may use Shadcn for the Cart Drawer (Sheet) or Accordion (FAQ).",
+    "Fix scrolling: Ensure window scrolls to top on navigation change and footer link clicks.",
+    "Set up backend endpoints (FastAPI/Node depending on the stack) to store cart state and newsletter emails in MongoDB."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts. Use asymmetrical or heavily structured editorial grids.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Add transitions for specific interactive elements only.",
+    "You MUST NOT center align the app container in CSS (.App { text-align: center; }).",
+    "Always use modern button styles like pill-shaped with interaction animations.",
+    "NEVER use AI assistant Emoji characters for icons. Use Lucide icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Add a `data-testid` attribute to all interactive and key informational elements.",
+    "NEVER use transparent backgrounds for dropdowns, navbars, or drawers where content sits underneath. Always use solid or blurred semi-transparent backgrounds."
+  ]
+}
