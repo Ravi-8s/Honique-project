@@ -1,0 +1,93 @@
+{
+  "theme_name": "The Sculpted Nectar",
+  "art_direction": "A fusion of High-Fashion Editorial, Botanical Serenity, and Architectural Precision. Soft, airy, and delicate pastel aesthetics combined with strict, elegant editorial typography. Organic, blurred shapes (blobs, waves) counterbalanced by strict grid alignments and clipped photography.",
+  "colors": {
+    "background": {
+      "primary": "#FAF9F6",
+      "secondary": "#F3F0E6",
+      "accent_sage": "#E3E7D3",
+      "accent_blush": "#F5E6E8"
+    },
+    "text": {
+      "primary": "#1A1C19",
+      "secondary": "#4A4D48",
+      "accent": "#C59B27"
+    },
+    "interactive": {
+      "button_bg": "#1A1C19",
+      "button_text": "#FAF9F6",
+      "button_hover": "#C59B27"
+    }
+  },
+  "typography": {
+    "heading": {
+      "fontFamily": "Cormorant Garamond, serif",
+      "weights": ["400", "500", "600", "700"],
+      "style": "Highly elegant, high-contrast, often italicized for tension. Tight tracking for massive headlines."
+    },
+    "body": {
+      "fontFamily": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"],
+      "style": "Clean geometric, airy, loose line-height. Excellent legibility."
+    }
+  },
+  "layouts": {
+    "spacing_system": "Generous spacing. p-8 to p-32. Use 3x more whitespace than typical SaaS to create a high-end luxury feel.",
+    "grid_system": "Asymmetrical bento and editorial layouts. Avoid center-everything. Use visual tension.",
+    "hero_section": "Kinetic Hero with masked line-by-line text reveal on load. Use framer-motion. Large typography overlaying a soft ambient texture and high-end clipped product image.",
+    "manifesto_section": "Numbered chapters for farm process/story. Massive serif numerals (e.g. text-9xl, opacity-10). Asymmetrical grid where text floats around imagery.",
+    "shop_page": "Full shop grid with sophisticated sidebar filtering (category, price) and minimal select dropdown for sorting.",
+    "product_detail": "Immersive split-screen or large masonry gallery. Sticky product info on the side. Elegant typography hierarchy."
+  },
+  "visual_enhancers": {
+    "borders_and_shadows": "No harsh borders. Soft, diffuse ambient shadows (`shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)]`).",
+    "shapes": "Organic blobs, subtle SVG waves for section dividers. Clipped arch/pill frames for product photography.",
+    "glassmorphism": "Used for sticky header and cart drawer. `backdrop-blur-xl bg-[#FAF9F6]/70` with a delicate 1px border of `border-black/5`."
+  },
+  "motion": {
+    "philosophy": "Premium, purposeful motion. Slow momentum. Ethereal.",
+    "libraries_required": ["framer-motion", "@studio-freight/react-lenis", "react-fast-marquee"],
+    "hero_reveal": "Masked line-by-line reveal (clip-path or overflow-hidden parent, y-translate child).",
+    "scrolling": "Lenis smooth scroll is MANDATORY for the 'momentum' feel. Wrap the entire app in React Lenis.",
+    "marquee": "One slow editorial marquee. Serif font, pale sage background (`#E3E7D3`), dark olive/charcoal text, wide spacing.",
+    "parallax": "Subtle parallax on hero images and farm photography using framer-motion `useScroll` and `useTransform`."
+  },
+  "components": {
+    "navbar": "Sticky, transparent transitioning to solid glass on scroll. Include Cart Drawer trigger.",
+    "cart_drawer": "Slide-in from right. Glassmorphism overlay. High-end minimal list with quantity controls, order summary, and UI-only checkout CTA.",
+    "product_card": "Real photography in a clipped frame (e.g., pill shape, arch, or soft rounded rectangle). Hover lift (`-translate-y-2`) + soft shadow. Add-to-cart button fades in on hover.",
+    "buttons": "Pill-shaped. Dark background, white text. Hover transitions background to Golden Amber (`#C59B27`) with a slight scale-up.",
+    "newsletter": "Minimalist input field with a bottom border only, floating label, and a simple arrow submit button."
+  },
+  "media": {
+    "image_urls": {
+      "hero_product": "https://images.unsplash.com/photo-1625600243103-1dc6824c6c8a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwzfHxob25leSUyMGphciUyMG1pbmltYWxpc3R8ZW58MHx8fHwxNzg1MzMxNTQ1fDA&ixlib=rb-4.1.0&q=85",
+      "beekeeper_process": "https://images.unsplash.com/photo-1622906608804-6c6ce517a6f0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxiZWVrZWVwZXIlMjBuYXR1cmUlMjBzb2Z0fGVufDB8fHx8MTc4NTMzMTU0NHww&ixlib=rb-4.1.0&q=85",
+      "honey_pour": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBob25leSUyMHBvdXIlMjBkcmlwcGluZ3xlbnwwfHx8fDE3ODUzMzE1NDR8MA&ixlib=rb-4.1.0&q=85",
+      "ambient_texture": "https://images.unsplash.com/photo-1533158388470-9a56699990c6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxwYXN0ZWwlMjBmbG9yYWwlMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODUzMzE1NDV8MA&ixlib=rb-4.1.0&q=85",
+      "product_1": "https://images.unsplash.com/photo-1654515722385-c684c5331c04?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxnb2xkZW4lMjBob25leSUyMHBvdXIlMjBkcmlwcGluZ3xlbnwwfHx8fDE3ODUzMzE1NDR8MA&ixlib=rb-4.1.0&q=85",
+      "product_2": "https://images.unsplash.com/photo-1606482208844-04d01d09f334?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHw0fHxob25leSUyMGphciUyMG1pbmltYWxpc3R8ZW58MHx8fHwxNzg1MzMxNTQ1fDA&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: `yarn add framer-motion @studio-freight/react-lenis react-fast-marquee lucide-react sonner`",
+    "Font setup: Import `Cormorant Garamond` (Weights: 400, 500, 600, 700, Italic) and `Outfit` (Weights: 300, 400, 500) from Google Fonts in index.css.",
+    "Do not use generic `transition: all`. Specify exact properties (e.g., `transition-colors duration-300`).",
+    "In index.css, do NOT center align the app container. Let the grid system handle alignment.",
+    "Implement Lenis smooth scroll at the root layout level.",
+    "Ensure all interactive elements have `data-testid` attributes (e.g., `data-testid=\"cart-drawer-trigger\"`).",
+    "Implement the UI checkout with mock data only."
+  ],
+  "accessibility": "Ensure contrast ratios for text on pastel backgrounds. Add aria-labels for the cart drawer and navigation. Respect prefers-reduced-motion for animations.",
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not converge toward generic 'AI slop' aesthetics.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "NEVER use AI assistant Emoji characters (🤖🧠💭💡) for icons. Use `lucide-react`.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures or noise overlays separate good from extraordinary.",
+    "Main agent must use provided image URLs and NEVER placeholder text.",
+    "Use Sonner for toasts."
+  ]
+}
