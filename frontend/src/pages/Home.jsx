@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Leaf, ShieldCheck, HandHeart, Sparkles, MapPin, Plus } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, HandHeart, Sparkles, Plus } from "lucide-react";
 import { toast } from "sonner";
 import api from "@/lib/api";
-import BeeIcon from "@/components/shared/BeeIcon";
-import HeroBee from "@/components/shared/HeroBee";
-import PollenParticles from "@/components/shared/PollenParticles";
 import { useCart } from "@/context/CartContext";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -42,76 +39,48 @@ export default function Home() {
 
   return (
     <div data-testid="home-page">
-      {/* HERO — cinematic full-bleed, editorial */}
-      <section className="relative -mt-20 h-[100svh] min-h-[640px] overflow-hidden bg-[#1a0f08] text-[#FDFBF7]">
-        {/* Background image */}
-        <img
-          src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=90"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover hf-kenburns"
-        />
-        {/* Warm cinematic overlays */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#1a0f08]/78 via-[#1a0f08]/35 to-[#1a0f08]/70" />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 65% 40%, rgba(255, 200, 90, 0.18) 0%, transparent 55%)" }} />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(26,15,8,0.55) 100%)" }} />
-
-        <PollenParticles count={16} />
-        <HeroBee />
-
-        {/* Content */}
-        <div className="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center">
-          <div className="max-w-3xl hf-fade-up">
-            <div className="flex items-center gap-4 text-[10px] tracking-[0.42em] uppercase text-[#F2D06B]">
-              <span className="w-10 h-px bg-[#F2D06B]" />
-              <span>Hive to Home · EST. 2024</span>
-            </div>
-            <h1 className="mt-8 font-serif text-6xl md:text-8xl lg:text-[7.5rem] leading-[0.94] tracking-tight">
-              Honey,
-              <br />
-              <span className="italic text-[#F2D06B]">as it was meant to be.</span>
-            </h1>
-            <p className="mt-10 max-w-md text-lg leading-relaxed text-[#FDFBF7]/85">
-              Nothing added. Nothing taken away. Just honey — quiet, unhurried and honest.
-            </p>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Link
-                to="/shop"
-                data-testid="hero-shop-button"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#FDFBF7] text-[#2D2D2D] px-8 py-4 text-[11px] tracking-[0.32em] uppercase hover:bg-[#F2D06B] transition-colors duration-500"
-              >
-                Discover the Honey
-                <ArrowRight size={16} className="hf-cta-arrow" />
-              </Link>
-              <Link
-                to="/about"
-                data-testid="hero-story-button"
-                className="hf-cta-link group inline-flex items-center gap-3 text-[11px] tracking-[0.32em] uppercase text-[#FDFBF7] border-b border-[#FDFBF7]/60 pb-1 hover:text-[#F2D06B] hover:border-[#F2D06B] transition-colors duration-500"
-              >
-                Our Philosophy
-                <ArrowRight size={14} className="hf-cta-arrow" />
-              </Link>
+      {/* HERO — clean editorial split, ~75vh, single product image anchor */}
+      <section className="relative bg-[#FDFBF7] overflow-hidden">
+        <div className="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-0 lg:min-h-[75vh]">
+          {/* LEFT — content */}
+          <div className="relative flex items-center px-6 md:px-12 lg:pl-16 lg:pr-10 py-16 lg:py-24">
+            <div className="max-w-lg hf-fade-up">
+              <p className="text-[11px] tracking-[0.42em] uppercase text-[#E5A93B]">Hive to Home</p>
+              <h1 className="mt-6 font-serif text-5xl md:text-6xl lg:text-[5.5rem] leading-[1.02] tracking-tight text-[#2D2D2D]">
+                Pure honey,
+                <br />
+                <span className="italic text-[#B8862F]">simply made.</span>
+              </h1>
+              <p className="mt-8 text-lg text-[#4A3B32]/80 leading-relaxed max-w-md">
+                Natural honey, made with care and shared with you. Nothing added. Nothing taken away.
+              </p>
+              <div className="mt-10 flex items-center gap-6 flex-wrap">
+                <Link
+                  to="/shop"
+                  data-testid="hero-shop-button"
+                  className="hf-btn-primary group inline-flex items-center gap-3 rounded-full px-8 py-4 text-[11px] tracking-[0.32em] uppercase"
+                >
+                  Shop Honey <ArrowRight size={16} className="hf-cta-arrow" />
+                </Link>
+                <Link
+                  to="/about"
+                  data-testid="hero-story-button"
+                  className="text-[11px] tracking-[0.32em] uppercase text-[#4A3B32] border-b-2 border-[#E5A93B] pb-1 hover:text-[#E5A93B] transition-colors duration-500"
+                >
+                  Our Story
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Scroll cue */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-[#FDFBF7]/75">
-          <span className="text-[10px] tracking-[0.42em] uppercase">Scroll</span>
-          <span className="hf-scroll-line" />
-        </div>
-
-        {/* Small brand mark, bottom right — anchors the composition */}
-        <div className="hidden md:flex absolute bottom-8 right-8 z-10 items-center gap-2 text-[#FDFBF7]/60">
-          <BeeIcon size={16} />
-          <span className="text-[10px] tracking-[0.42em] uppercase">Honique Farms</span>
-        </div>
-      </section>
-
-      {/* MARQUEE */}
-      <section aria-hidden="true" className="border-y border-[#E6E2D8] bg-[#FAF8F5] overflow-hidden">
-        <div className="hf-marquee-track py-5 text-xs tracking-[0.4em] uppercase text-[#8A837A]">
-          {[..."Hive to Home · Nothing Added · Slow Honey · Amber Glass · Made by Bees · ".repeat(6)].join("")}
+          {/* RIGHT — single premium product image, calm */}
+          <div className="relative min-h-[380px] lg:min-h-full bg-[#FAF8F5]">
+            <img
+              src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=90"
+              alt="Honique honey jar"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
