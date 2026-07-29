@@ -33,17 +33,21 @@ export default function Navbar() {
       data-testid="site-header"
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-500 ${scrolled ? "hf-nav-glass" : "bg-transparent"}`}
     >
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 h-20 text-[#2D2D2D]">
+      <nav
+        className={`max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 h-20 transition-colors duration-500 ${
+          isHome && !scrolled ? "text-[#FDFBF7]" : "text-[#2D2D2D]"
+        }`}
+      >
         <Link to="/" className="flex items-center gap-3 group" data-testid="brand-link">
-          <span className="inline-flex hf-bee text-[#E5A93B]">
+          <span className={`inline-flex hf-bee transition-colors duration-500 ${isHome && !scrolled ? "text-[#F2D06B]" : "text-[#E5A93B]"}`}>
             <BeeIcon size={26} />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-lg tracking-[0.22em]">HONIQUE FARMS</span>
-            <span className="text-[9px] tracking-[0.38em] uppercase mt-0.5 text-[#8A837A]">
+            <span className={`text-[9px] tracking-[0.38em] uppercase mt-0.5 transition-colors duration-500 ${isHome && !scrolled ? "text-[#FDFBF7]/75" : "text-[#8A837A]"}`}>
               Hive to Home
             </span>
-            <span className="text-[9px] tracking-[0.42em] uppercase text-[#8A837A]">
+            <span className={`text-[9px] tracking-[0.42em] uppercase transition-colors duration-500 ${isHome && !scrolled ? "text-[#FDFBF7]/60" : "text-[#8A837A]"}`}>
               EST. 2024
             </span>
           </span>
@@ -82,7 +86,9 @@ export default function Navbar() {
             {count > 0 && (
               <span
                 data-testid="cart-count"
-                className="absolute -top-2 -right-3 text-[10px] rounded-full px-1.5 min-w-[18px] text-center bg-[#E5A93B] text-[#2D2D2D]"
+                className={`absolute -top-2 -right-3 text-[10px] rounded-full px-1.5 min-w-[18px] text-center transition-colors duration-500 ${
+                  isHome && !scrolled ? "bg-[#F2D06B] text-[#2D2D2D]" : "bg-[#E5A93B] text-[#2D2D2D]"
+                }`}
               >
                 {count}
               </span>
