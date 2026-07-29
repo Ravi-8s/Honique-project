@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Leaf, ShieldCheck, HandHeart, Sparkles } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, HandHeart, Sparkles, MapPin, Plus } from "lucide-react";
+import { toast } from "sonner";
 import api from "@/lib/api";
-import ProductCard from "@/components/shared/ProductCard";
 import BeeIcon from "@/components/shared/BeeIcon";
-import HeroBee from "@/components/shared/HeroBee";
-import PollenParticles from "@/components/shared/PollenParticles";
+import { useCart } from "@/context/CartContext";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const JOURNEY = [
@@ -31,6 +30,7 @@ const FAQS = [
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
+  const { addItem } = useCart();
 
   useEffect(() => {
     api.get("/products").then(({ data }) => {
@@ -40,92 +40,160 @@ export default function Home() {
 
   return (
     <div data-testid="home-page">
-      {/* HERO — cinematic full-bleed, editorial */}
-      <section className="relative -mt-20 h-[100svh] min-h-[640px] overflow-hidden bg-[#1a0f08] text-[#FDFBF7]">
-        {/* Background image */}
-        <img
-          src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=90"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover hf-kenburns"
-        />
-        {/* Warm cinematic overlays */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#1a0f08]/78 via-[#1a0f08]/35 to-[#1a0f08]/70" />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 65% 40%, rgba(255, 200, 90, 0.18) 0%, transparent 55%)" }} />
-        <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(26,15,8,0.55) 100%)" }} />
-
-        <PollenParticles count={16} />
-        <HeroBee />
-
-        {/* Content */}
-        <div className="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center">
-          <div className="max-w-3xl hf-fade-up">
-            <div className="flex items-center gap-4 text-[10px] tracking-[0.42em] uppercase text-[#F2D06B]">
-              <span className="w-10 h-px bg-[#F2D06B]" />
-              <span>Hive to Home · EST. 2024</span>
+      {/* HERO — editorial split: cream content left, imagery + trust card right */}
+      <section className="relative overflow-hidden bg-[#FDFBF7]">
+        <div className="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-0 lg:min-h-[calc(100vh-80px)]">
+          {/* LEFT */}
+          <div className="lg:col-span-6 relative flex items-center px-6 md:px-10 lg:pl-16 lg:pr-8 py-16 lg:py-24">
+            <div className="max-w-xl hf-fade-up relative">
+              <h1 className="font-serif text-6xl md:text-7xl lg:text-[6.25rem] leading-[0.98] tracking-tight text-[#2D2D2D]">
+                Pure honey.
+              </h1>
+              <p className="mt-4 font-serif italic text-5xl md:text-6xl lg:text-[5.25rem] leading-[1.02] tracking-tight text-[#B8862F]">
+                From our hives
+                <br />
+                to your home.
+              </p>
+              <p className="mt-10 text-lg text-[#4A3B32]/80 max-w-md leading-relaxed">
+                Natural honey, made with care. Because the best things in life should be simple.
+              </p>
+              <div className="mt-12 flex items-center gap-6 flex-wrap">
+                <Link
+                  to="/shop"
+                  data-testid="hero-shop-button"
+                  className="hf-btn-primary group inline-flex items-center gap-3 rounded-full px-8 py-4 text-[11px] tracking-[0.32em] uppercase"
+                >
+                  Shop Honey <ArrowRight size={16} className="hf-cta-arrow" />
+                </Link>
+                <Link
+                  to="/about"
+                  data-testid="hero-story-button"
+                  className="text-[11px] tracking-[0.32em] uppercase text-[#4A3B32] border-b-2 border-[#E5A93B] pb-1 hover:text-[#E5A93B] transition-colors duration-500"
+                >
+                  Our Story
+                </Link>
+              </div>
             </div>
-            <h1 className="mt-8 font-serif text-6xl md:text-8xl lg:text-[7.5rem] leading-[0.94] tracking-tight">
-              Honey,
-              <br />
-              <span className="italic text-[#F2D06B]">as it was meant to be.</span>
-            </h1>
-            <p className="mt-10 max-w-md text-lg leading-relaxed text-[#FDFBF7]/85">
-              Nothing added. Nothing taken away. Just honey — quiet, unhurried and honest.
-            </p>
-            <div className="mt-12 flex flex-wrap items-center gap-6">
-              <Link
-                to="/shop"
-                data-testid="hero-shop-button"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#FDFBF7] text-[#2D2D2D] px-8 py-4 text-[11px] tracking-[0.32em] uppercase hover:bg-[#F2D06B] transition-colors duration-500"
-              >
-                Discover the Honey
-                <ArrowRight size={16} className="hf-cta-arrow" />
-              </Link>
-              <Link
-                to="/about"
-                data-testid="hero-story-button"
-                className="hf-cta-link group inline-flex items-center gap-3 text-[11px] tracking-[0.32em] uppercase text-[#FDFBF7] border-b border-[#FDFBF7]/60 pb-1 hover:text-[#F2D06B] hover:border-[#F2D06B] transition-colors duration-500"
-              >
-                Our Philosophy
-                <ArrowRight size={14} className="hf-cta-arrow" />
-              </Link>
+
+            {/* Bee + flight-path suggesting a route to the jar */}
+            <div className="hidden lg:block absolute right-0 top-[46%] w-40 h-56 pointer-events-none" aria-hidden="true">
+              <svg viewBox="0 0 160 220" fill="none" className="absolute inset-0 w-full h-full text-[#E5A93B]">
+                <path
+                  d="M 5 10 Q 60 40, 30 80 Q 0 120, 60 140 Q 120 160, 70 200"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="3 6"
+                  strokeLinecap="round"
+                  opacity="0.55"
+                />
+              </svg>
+              <span className="absolute top-6 left-6 text-[#4A3B32] hf-bee">
+                <BeeIcon size={22} />
+              </span>
             </div>
           </div>
-        </div>
 
-        {/* Scroll cue */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-[#FDFBF7]/75">
-          <span className="text-[10px] tracking-[0.42em] uppercase">Scroll</span>
-          <span className="hf-scroll-line" />
-        </div>
+          {/* RIGHT */}
+          <div className="lg:col-span-6 relative min-h-[520px] lg:min-h-full pt-24 lg:pt-6 pb-6 pr-4 md:pr-6 lg:pr-10 pl-4 lg:pl-0">
+            <div className="relative h-full overflow-hidden rounded-tl-[6rem] rounded-bl-[9rem] rounded-tr-[1.5rem] rounded-br-[1.5rem] shadow-[0_20px_60px_rgba(45,45,45,0.10)]">
+              <img
+                src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxob25leSUyMGphcnxlbnwwfHx8fDE3ODUzMTY3MzN8MA&ixlib=rb-4.1.0&q=90"
+                alt="Honey jar on rustic wood"
+                className="w-full h-full object-cover hf-kenburns"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#4A3B32]/10 via-transparent to-transparent" />
+            </div>
 
-        {/* Small brand mark, bottom right — anchors the composition */}
-        <div className="hidden md:flex absolute bottom-8 right-8 z-10 items-center gap-2 text-[#FDFBF7]/60">
-          <BeeIcon size={16} />
-          <span className="text-[10px] tracking-[0.42em] uppercase">Honique Farms</span>
+            {/* Floating trust card */}
+            <aside
+              data-testid="hero-trust-card"
+              className="hf-reveal absolute z-20 right-6 md:right-10 lg:right-14 top-1/2 -translate-y-1/2 bg-[#FDFBF7] border border-[#E6E2D8] p-6 md:p-7 w-[240px] md:w-[280px] shadow-[0_20px_60px_rgba(45,45,45,0.10)]"
+            >
+              {[
+                { icon: <Leaf size={16} strokeWidth={1.5} />, title: "100% Natural", body: "Nothing added" },
+                { icon: <HandHeart size={16} strokeWidth={1.5} />, title: "Bee Care", body: "Ethical beekeeping" },
+                { icon: <Sparkles size={16} strokeWidth={1.5} />, title: "Small Batch", body: "Made with care" },
+                { icon: <MapPin size={16} strokeWidth={1.5} />, title: "Hive to Home", body: "Thoughtfully delivered" },
+              ].map((t, i) => (
+                <div
+                  key={t.title}
+                  className={`flex items-start gap-3 ${i > 0 ? "pt-4 mt-4 border-t border-[#E6E2D8]" : ""}`}
+                >
+                  <span className="text-[#E5A93B] pt-0.5">{t.icon}</span>
+                  <div>
+                    <p className="text-sm font-serif text-[#2D2D2D] leading-tight">{t.title}</p>
+                    <p className="text-xs text-[#8A837A] mt-1">{t.body}</p>
+                  </div>
+                </div>
+              ))}
+            </aside>
+          </div>
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <section aria-hidden="true" className="border-y border-[#E6E2D8] bg-[#FAF8F5] overflow-hidden">
-        <div className="hf-marquee-track py-5 text-xs tracking-[0.4em] uppercase text-[#8A837A]">
-          {[..."Hive to Home · Nothing Added · Slow Honey · Amber Glass · Made by Bees · ".repeat(6)].join("")}
-        </div>
-      </section>
-
-      {/* FEATURED PRODUCTS */}
-      <section className="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
-        <div className="flex items-end justify-between mb-14">
+      {/* FEATURED PRODUCTS — horizontal editorial cards, designed for two */}
+      <section className="max-w-7xl mx-auto px-6 md:px-10 pt-16 md:pt-20 pb-24 md:pb-28 border-t border-[#E6E2D8]">
+        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
           <div>
-            <p className="text-xs tracking-[0.32em] uppercase text-[#8A837A]">The Collection</p>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] tracking-tight">A quiet library of honey.</h2>
+            <p className="text-xs tracking-[0.42em] uppercase text-[#E5A93B]">Our Honey</p>
+            <h2 className="mt-4 font-serif text-4xl md:text-5xl text-[#2D2D2D] tracking-tight">Two expressions. One promise.</h2>
           </div>
-          <Link to="/shop" data-testid="featured-view-all" className="hidden md:inline-flex items-center gap-2 text-xs tracking-[0.28em] uppercase text-[#4A3B32] hover:text-[#E5A93B] transition-colors">
-            View all <ArrowRight size={14} />
+          <Link
+            to="/shop"
+            data-testid="featured-view-all"
+            className="hf-cta-link inline-flex items-center gap-3 text-[11px] tracking-[0.28em] uppercase text-[#4A3B32] border-b border-[#4A3B32] pb-1 hover:text-[#E5A93B] hover:border-[#E5A93B] transition-colors duration-500"
+          >
+            View all <ArrowRight size={14} className="hf-cta-arrow" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
-          {featured.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          {featured.map((p, i) => (
+            <article
+              key={p.id}
+              data-testid={`featured-card-${p.slug}`}
+              className="group flex bg-[#FAF8F5] border border-[#E6E2D8] overflow-hidden transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(45,45,45,0.08)]"
+              style={{ animation: `hfReveal 700ms ${i * 100}ms cubic-bezier(0.2, 0.7, 0.2, 1) both` }}
+            >
+              <Link to={`/product/${p.slug}`} className="relative w-2/5 shrink-0 overflow-hidden bg-[#FDFBF7]">
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                />
+              </Link>
+              <div className="flex-1 p-6 md:p-8 flex flex-col min-h-[280px]">
+                <Link to={`/product/${p.slug}`}>
+                  <h3 className="font-serif text-2xl md:text-3xl text-[#2D2D2D] group-hover:text-[#4A3B32] transition-colors">{p.name}</h3>
+                </Link>
+                {p.tagline && (
+                  <p className="mt-2 text-[11px] tracking-[0.28em] uppercase text-[#E5A93B]">{p.tagline}</p>
+                )}
+                <p className="mt-4 text-sm text-[#4A3B32]/80 leading-relaxed line-clamp-3">
+                  {p.description}
+                </p>
+                <div className="mt-auto pt-6 flex items-end justify-between">
+                  <div>
+                    <p className="text-[10px] tracking-[0.28em] uppercase text-[#8A837A]">{p.weight}</p>
+                    <p className="font-serif text-2xl text-[#4A3B32] mt-1">${p.price.toFixed(2)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid={`featured-add-${p.slug}`}
+                    onClick={() => {
+                      addItem(p);
+                      toast.success(`${p.name} added to cart`);
+                    }}
+                    aria-label={`Add ${p.name} to cart`}
+                    className="w-11 h-11 rounded-full bg-[#2D2D2D] text-[#FDFBF7] flex items-center justify-center hover:bg-[#E5A93B] transition-colors duration-500"
+                  >
+                    <Plus size={18} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
