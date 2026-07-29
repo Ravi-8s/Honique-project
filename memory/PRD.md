@@ -39,6 +39,23 @@ set: Home, Shop, Product Detail, About, Contact, Cart, Checkout, Customer Accoun
 - ✅ 20 backend pytest cases passing (products, auth, orders w/ coupon, wishlist, addresses,
   profile, newsletter, contact)
 
+## Refinements — Feb 2026 (iteration 2)
+- ✅ Removed top announcement bar; nav brand block now stacks HONIQUE FARMS · Hive to Home · EST. 2024
+- ✅ Completely redesigned hero — cinematic full-bleed honey image, editorial serif with italic
+  emphasis ("Honey, as it was meant to be."), warm gradient overlays, floating pollen particles,
+  realistic bee flying across on load, animated scroll cue, bottom-right brand mark
+- ✅ Reduced catalog to 2 placeholder products (`honey-small` $28/250g and `honey-large` $46/500g,
+  single "Honey" category) — legacy Manuka/Wildflower/Reserve/etc. purged on seed
+- ✅ Removed every unsupported claim from copy: 40°C, Cold Pressed, Cellar Aged, MGO, Reserve,
+  Single Origin, family apiary, "since 2014", "forty-two hives", third-party lab tested
+- ✅ Rewrote all narrative copy (Home Why/Journey/Commitment/Testimonials/FAQ, About hero+values,
+  Contact FAQ, Footer tagline) with authentic brand voice
+- ✅ Journey timeline improved — hexagonal badges with hover lift, staggered reveal animation
+- ✅ ScrollToTop component ensures every route change lands at page top (overrides CSS smooth scroll)
+- ✅ Nav auto-inverts to light text on home hero; darkens on scroll/other pages
+- ✅ Shop category chips hidden when only one category exists (future-scales when more added)
+- ✅ 22/22 backend tests + all frontend refinement checks pass (iteration_2.json)
+
 ## Test Credentials
 - Admin: `admin@honique.farm` / `Admin@Honique2026`
 - Customer: `sarah@honique.farm` / `Sarah@Honique2026`

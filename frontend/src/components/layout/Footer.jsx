@@ -33,7 +33,7 @@ export default function Footer() {
             <span className="font-serif text-2xl tracking-[0.18em]">HONIQUE</span>
           </div>
           <p className="mt-6 font-serif text-3xl leading-tight max-w-md">
-            Hive to Home. Slow, unhurried honey from our family apiary.
+            Hive to Home. Slow, unhurried honey — nothing added, nothing taken away.
           </p>
           <form onSubmit={onSubscribe} className="mt-8 flex max-w-md border-b border-[#FDFBF7]/40 focus-within:border-[#E5A93B] transition-colors">
             <input
