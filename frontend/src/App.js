@@ -1,55 +1,77 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { useEffect } from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import { CartProvider } from '@/context/CartContext';
+import { useLenis } from '@/hooks/useLenis';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import { Navigation } from '@/components/Navigation';
+import { Hero } from '@/components/Hero';
+import { FeaturedProducts } from '@/components/FeaturedProducts';
+import { WhyHonique } from '@/components/WhyHonique';
+import { Marquee } from '@/components/Marquee';
+import { HiveToHome } from '@/components/HiveToHome';
+import { PurityPromise } from '@/components/PurityPromise';
+import { OurStory } from '@/components/OurStory';
+import { Testimonials } from '@/components/Testimonials';
+import { FAQ } from '@/components/FAQ';
+import { Newsletter } from '@/components/Newsletter';
+import { Footer } from '@/components/Footer';
+import { CartDrawer } from '@/components/CartDrawer';
+
+const HomePage = () => {
+  useLenis();
 
   useEffect(() => {
-    helloWorldApi();
+    // Scroll to top on load for a clean signature moment
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="App grain">
+      <Navigation />
+      <main>
+        <Hero />
+        <FeaturedProducts />
+        <WhyHonique />
+        <Marquee />
+        <HiveToHome />
+        <PurityPromise />
+        <OurStory />
+        <Testimonials />
+        <FAQ />
+        <Newsletter />
+      </main>
+      <Footer />
+      <CartDrawer />
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          style: {
+            background: '#1A1A1A',
+            color: '#F5EDDF',
+            border: '1px solid rgba(197,160,89,0.35)',
+            fontFamily: 'Outfit, sans-serif',
+            fontSize: '13px',
+            letterSpacing: '0.02em',
+            borderRadius: '0',
+          },
+        }}
+      />
     </div>
   );
 };
 
 function App() {
   return (
-    <div className="App">
+    <CartProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<HomePage />} />
         </Routes>
       </BrowserRouter>
-    </div>
+    </CartProvider>
   );
 }
 
